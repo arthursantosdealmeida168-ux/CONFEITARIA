@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Doce Encanto</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body{
+      background:#fff8f5;
+      color:#333;
+    }
+
+    header{
+      background:#ffb6c1;
+      padding:20px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+    }
+
+    header h1{
+      color:white;
+      font-size:32px;
+    }
+
+    nav a{
+      text-decoration:none;
+      color:white;
+      margin-left:20px;
+      font-weight:bold;
+      transition:0.3s;
+    }
+
+    nav a:hover{
+      color:#7a1f3d;
+    }
+
+    .banner{
+      height:400px;
+      background:linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)),
+      url(https://img.magnific.com/vetores-premium/fundo-desenhado-a-mao-de-bolo-e-padaria-fundo-de-pessego-com-moldura-de-rabiscos_7087-3757.jpg?semt=ais_hybrid&w=740&q=80);
+      background-size:cover;
+      background-position:center;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      text-align:center;
+      color:rgb(194, 94, 207);
+      padding:20px;
+    }
+
+    .banner h2{
+      font-size:50px;
+      margin-bottom:15px;
+    }
+
+    .banner p{
+      font-size:25px;
+    }
+
+    main{
+      padding:50px 10%;
+    }
+
+    .produtos h2{
+      text-align:center;
+      margin-bottom:40px;
+      color:#d6336c;
+      font-size:36px;
+    }
+
+    .cards{
+      display:grid;
+      grid-template-columns:repeat(auto-fit, minmax(250px,1fr));
+      gap:25px;
+    }
+
+    .card{
+      background:white;
+      border-radius:12px;
+      overflow:hidden;
+      box-shadow:0 4px 10px rgba(0,0,0,0.1);
+      transition:0.3s;
+    }
+
+    .card:hover{
+      transform:translateY(-5px);
+    }
+
+    .card img{
+      width:100%;
+      height:220px;
+      object-fit:cover;
+    }
+
+    .card-content{
+      padding:20px;
+    }
+
+    .card-content h3{
+      margin-bottom:10px;
+      color:#d6336c;
+    }
+
+    .card-content p{
+      margin-bottom:15px;
+    }
+
+    .btn{
+      background:#ff69b4;
+      color:white;
+      border:none;
+      padding:10px 15px;
+      border-radius:8px;
+      cursor:pointer;
+      transition:0.3s;
+    }
+
+    .btn:hover{
+      background:#8f2349;
+    }
+
+    footer{
+      background:#9c1544;
+      color:white;
+      text-align:center;
+      padding:20px;
+      margin-top:50px;
+    }
+
+    #mensagem{
+      margin-top:20px;
+      text-align:center;
+      font-size:18px;
+      color:#d6336c;
+      font-weight:bold;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>Doce Encanto</h1>
+
+    <nav>
+      <a href="#">Início</a>
+      <a href="#">Produtos</a>
+      <a href="#">Contato</a>
+    </nav>
+  </header>
+
+  <section class="banner">
+    <div>
+      <h2>Os melhores doces da cidade</h2>
+      <p>Bolos, cupcakes e sobremesas feitos com amor</p>
+    </div>
+  </section>
+
+  <main>
+
+    <section class="produtos">
+      <h2>Nossos Produtos</h2>
+
+      <div class="cards">
+
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?q=80&w=800&auto=format&fit=crop" alt="Bolo">
+          
+          <div class="card-content">
+            <h3>Bolo de Chocolate</h3>
+            <p>Delicioso bolo com cobertura cremosa.</p>
+
+            <button class="btn" onclick="comprar('Bolo de Chocolate')">
+              Comprar
+            </button>
+          </div>
+        </div>
+
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1486427944299-d1955d23e34d?q=80&w=800&auto=format&fit=crop" alt="Cupcake">
+          
+          <div class="card-content">
+            <h3>Cupcakes</h3>
+            <p>Cupcakes decorados e super fofinhos.</p>
+
+            <button class="btn" onclick="comprar('Cupcakes')">
+              Comprar
+            </button>
+          </div>
+        </div>
+
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?q=80&w=800&auto=format&fit=crop" alt="Macarons">
+          
+          <div class="card-content">
+            <h3>Macarons</h3>
+            <p>Sabores variados e irresistíveis.</p>
+
+            <button class="btn" onclick="comprar('Macarons')">
+              Comprar
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+      <div id="mensagem"></div>
+
+    </section>
+
+  </main>
+
+  <footer>
+    <p>© 2026 Doce Encanto Confeitaria - Todos os direitos reservados.</p>
+  </footer>
+
+  <script>
+    function comprar(produto){
+      document.getElementById("mensagem").innerHTML =
+        "Você escolheu: " + produto + " 🧁";
+    }
+  </script>
+
+</body>
+</html>
